@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIHACNC — 온·오프라인 마케팅</title>
+<meta name="description" content="SIHACNC(시하씨앤씨)는 온라인 퍼포먼스·소셜부터 오프라인 행사·팝업까지 브랜드가 닿는 모든 곳을 만드는 마케팅 그룹입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --black:#0a0a0a; --ink:#141414; --line:#2a2a2a; --mute:#8a8a8a;
+  --white:#f5f3ef; --red:#e60012; --red-dark:#b3000e;
+  --display:'Anton','Pretendard',sans-serif;
+  --sans:'Pretendard',-apple-system,'Apple SD Gothic Neo',sans-serif;
+  --gutter:clamp(16px,4vw,56px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.wrap{padding:0 var(--gutter)}
+.tbd{outline:2px dashed var(--red);outline-offset:3px}
+.tbd-tag{display:inline-block;font:700 11px/1 var(--sans);background:var(--red);color:#fff;padding:4px 6px;margin-left:6px;vertical-align:middle;letter-spacing:0}
+
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:16px var(--gutter);background:rgba(10,10,10,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.logo{font:800 26px/1 var(--sans);letter-spacing:-.02em;display:flex;align-items:center;gap:5px;color:#fff}
+.logo i{width:7px;height:7px;background:var(--red);display:inline-block;transform:translateY(1px)}
+nav{display:flex;gap:28px;font:600 14px/1 var(--sans);letter-spacing:.08em;color:#fff}
+nav a:hover{color:var(--red)}
+.btn-deck{border:1.5px solid #fff;padding:10px 16px;font:700 13px/1 var(--sans);color:#fff}
+
+/* hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px var(--gutter) 48px;position:relative}
+.hero h1{font:400 clamp(44px,8.2vw,150px)/.9 var(--display);text-transform:uppercase;letter-spacing:-.005em}
+.hero h1 .r{color:var(--red)}
+.hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:40px;border-top:1px solid var(--line);padding-top:22px}
+.hero-foot p{font:800 clamp(20px,2.4vw,34px)/1.25 var(--sans);letter-spacing:-.03em}
+.hero-foot small{display:block;color:var(--mute);font:500 13px/1.6 var(--sans);letter-spacing:.06em;text-align:right}
+.scroll{font:600 12px/1 var(--sans);letter-spacing:.2em;color:var(--mute);writing-mode:vertical-rl;position:absolute;right:var(--gutter);top:120px}
+
+/* marquee */
+.marquee{background:var(--red);color:var(--black);overflow:hidden;white-space:nowrap;border-block:2px solid var(--black)}
+.marquee .track{display:inline-flex;animation:mq 28s linear infinite}
+.marquee span{font:400 clamp(40px,6vw,92px)/1.15 var(--display);text-transform:uppercase;padding-right:.4em}
+.marquee span b{font-weight:400;color:var(--white)}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marquee .track{animation:none}}
+
+/* numbers */
+.numbers{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.num{padding:56px var(--gutter) 40px;border-right:1px solid var(--line)}
+.num:last-child{border-right:0}
+.num strong{display:block;font:400 clamp(64px,9vw,150px)/.9 var(--display)}
+.num strong em{font-style:normal;color:var(--red)}
+.num > span{display:block;margin-top:14px;font:700 15px/1.4 var(--sans);color:var(--mute)}
+
+/* section heads */
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:110px var(--gutter) 40px}
+.sec-head h2{font:400 clamp(64px,13vw,220px)/.82 var(--display);text-transform:uppercase}
+.sec-head p{max-width:360px;font:600 16px/1.6 var(--sans);color:var(--mute)}
+.sec-head .idx{font:700 13px/1 var(--sans);letter-spacing:.2em;color:var(--red);margin-bottom:12px}
+
+/* on/off */
+.onoff{display:grid;grid-template-columns:1fr 1fr}
+.side{padding:56px var(--gutter) 64px;min-height:620px;display:flex;flex-direction:column}
+.side.on{background:var(--white);color:var(--black)}
+.side.off{background:var(--red);color:var(--black)}
+.side h3{font:400 clamp(110px,17vw,300px)/.8 var(--display);letter-spacing:-.01em}
+.side .kicker{font:800 22px/1.3 var(--sans);letter-spacing:-.02em;margin:22px 0 auto;max-width:440px}
+.side ul{list-style:none;margin-top:48px;border-top:2px solid var(--black)}
+.side li{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid rgba(0,0,0,.25);font:800 clamp(18px,1.7vw,24px)/1.2 var(--sans);letter-spacing:-.02em}
+.side li small{font:600 13px/1.4 var(--sans);opacity:.7;text-align:right;letter-spacing:0}
+.creative{display:flex;flex-wrap:wrap;gap:10px;padding:28px var(--gutter);border-bottom:1px solid var(--line);align-items:center}
+.creative b{font:400 28px/1 var(--display);margin-right:14px}
+.chip{border:1.5px solid var(--white);padding:9px 14px;font:700 14px/1 var(--sans);border-radius:99px}
+
+/* work */
+.filters{display:flex;gap:8px;padding:0 var(--gutter) 28px;flex-wrap:wrap}
+.filters button{background:none;border:1.5px solid var(--line);color:var(--white);padding:10px 18px;font:700 14px/1 var(--sans);border-radius:99px;cursor:pointer}
+.filters button.on{background:var(--white);color:var(--black);border-color:var(--white)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;background:var(--black)}
+.card{position:relative;overflow:hidden;background:var(--ink);aspect-ratio:4/3;grid-column:span 4}
+.card.wide{grid-column:span 8;aspect-ratio:auto}
+.card.half{grid-column:span 6;aspect-ratio:16/10}
+.card img{transition:transform .6s ease,filter .6s ease;filter:grayscale(.25) brightness(.72)}
+.card:hover img{transform:scale(1.04);filter:none}
+.card .meta{position:absolute;inset:auto 0 0 0;padding:22px 24px;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.card .no{position:absolute;top:18px;left:22px;font:400 30px/1 var(--display)}
+.card .tag{position:absolute;top:18px;right:20px;font:800 12px/1 var(--sans);letter-spacing:.12em;padding:7px 10px;background:var(--white);color:var(--black)}
+.card .tag.off{background:var(--red);color:#fff}
+.card h4{font:900 clamp(22px,2.2vw,34px)/1.15 var(--sans);letter-spacing:-.03em}
+.card p{margin-top:8px;font:500 15px/1.5 var(--sans);color:#d6d3cd;max-width:560px}
+.card .client{font:700 12px/1 var(--sans);letter-spacing:.14em;color:var(--red);margin-bottom:10px;text-transform:uppercase}
+.card.type{background:var(--red);display:flex;flex-direction:column;justify-content:space-between;padding:22px 24px}
+.card.type .big{font:400 clamp(56px,6.5vw,110px)/.85 var(--display);color:var(--black)}
+.card.type .meta{position:static;background:none;padding:0}
+.card.type p{color:var(--black)}
+.card.type .client{color:var(--black)}
+.hidden{display:none}
+
+/* clients */
+.clients{padding:20px var(--gutter) 100px;display:flex;flex-wrap:wrap;gap:4px 28px;align-items:baseline}
+.clients span{font:400 clamp(34px,5vw,80px)/1.05 var(--display);text-transform:uppercase;color:#4a4a4a;transition:color .25s}
+.clients span:hover{color:var(--white)}
+.clients span.ko{font-family:var(--sans);font-weight:900;letter-spacing:-.04em}
+.clients i{color:var(--red);font-style:normal;font:400 clamp(34px,5vw,80px)/1 var(--display)}
+
+/* process */
+.process{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.step{padding:40px var(--gutter) 64px;border-right:1px solid var(--line)}
+.step:last-child{border-right:0}
+.step b{font:400 90px/1 var(--display);color:var(--red);display:block}
+.step h5{font:900 30px/1.2 var(--sans);letter-spacing:-.03em;margin:18px 0 10px}
+.step p{font:500 15px/1.6 var(--sans);color:var(--mute)}
+
+/* contact */
+.contact{background:var(--red);color:var(--black);padding:100px var(--gutter) 64px}
+.contact h2{font:400 clamp(80px,17vw,300px)/.8 var(--display);text-transform:uppercase}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:56px}
+.mail{font:900 clamp(26px,3.6vw,56px)/1.1 var(--sans);letter-spacing:-.04em;border-bottom:4px solid var(--black);display:inline-block;padding-bottom:6px}
+.info{margin-top:34px;display:grid;gap:14px}
+.info div{display:grid;grid-template-columns:110px 1fr;font:700 17px/1.5 var(--sans)}
+.info div span:first-child{opacity:.6;font-weight:600}
+.dl{display:inline-flex;margin-top:34px;background:var(--black);color:var(--white);padding:18px 26px;font:800 16px/1 var(--sans);gap:12px}
+form{display:grid;gap:12px}
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input,select,textarea{width:100%;background:transparent;border:0;border-bottom:2px solid var(--black);padding:14px 2px;font:700 17px/1.4 var(--sans);color:var(--black);border-radius:0}
+input::placeholder,textarea::placeholder{color:rgba(0,0,0,.55)}
+textarea{min-height:120px;resize:vertical}
+form button{justify-self:start;margin-top:10px;background:var(--black);color:var(--white);border:0;padding:20px 34px;font:900 17px/1 var(--sans);cursor:pointer}
+form button:hover{background:#fff;color:var(--black)}
+
+footer{display:flex;justify-content:space-between;gap:16px;padding:28px var(--gutter);font:500 13px/1.6 var(--sans);color:var(--mute);flex-wrap:wrap}
+
+/* responsive */
+@media (max-width:1024px){
+  nav{display:none}
+  .numbers{grid-template-columns:repeat(2,1fr)}
+  .num:nth-child(2){border-right:0}
+  .num:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .card,.card.half{grid-column:span 6}
+  .card.wide{grid-column:span 12;aspect-ratio:16/9}
+  .process{grid-template-columns:repeat(2,1fr)}
+  .step:nth-child(2){border-right:0}
+}
+@media (max-width:767px){
+  .btn-deck{display:none}
+  .hero h1 br{display:none}
+  .hero-foot{flex-direction:column;align-items:flex-start}
+  .hero-foot small{text-align:left}
+  .scroll{display:none}
+  .onoff,.contact-grid{grid-template-columns:1fr}
+  .side{min-height:auto}
+  .grid{grid-template-columns:1fr}
+  .card,.card.half,.card.wide{grid-column:auto;aspect-ratio:4/3}
+  .card.type{aspect-ratio:auto;min-height:320px}
+  .sec-head{flex-direction:column;align-items:flex-start;padding-top:80px}
+  .process{grid-template-columns:1fr}
+  .step{border-right:0;border-bottom:1px solid var(--line)}
+  form .row{grid-template-columns:1fr}
+  .num{padding:36px var(--gutter) 28px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#top" aria-label="SIHACNC 홈">Siha<i></i>CNC</a>
+  <nav>
+    <a href="#work">WORK</a><a href="#service">SERVICE</a><a href="#process">ABOUT</a><a href="#contact">CONTACT</a>
+  </nav>
+  <a class="btn-deck tbd" href="#contact" title="공개용 회사소개서 PDF 확인 필요">회사소개서 ↓</a>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <span class="scroll">SCROLL ↓</span>
+  <h1>Siha believes in<br>creating greater value<br>for our customers,<br><span class="r">through the innovative<br>and meaningful content<br>we provide.</span></h1>
+  <div class="hero-foot">
+    <p>화면 안에서 찾게 하고,<br>화면 밖에서 만나게 합니다.</p>
+    <small>SIHACNC — CONTENTS &amp; COMMUNICATIONS<br>SIHA MARKETING GROUP · SINCE 2014</small>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track">
+  <span>Online <b>×</b> Offline <b>●</b> Performance <b>●</b> Social <b>●</b> Film <b>●</b> Event <b>●</b> Pop-up <b>●</b> Campaign <b>●</b>&nbsp;</span>
+  <span>Online <b>×</b> Offline <b>●</b> Performance <b>●</b> Social <b>●</b> Film <b>●</b> Event <b>●</b> Pop-up <b>●</b> Campaign <b>●</b>&nbsp;</span>
+</div></div>
+
+<section class="numbers" aria-label="숫자로 보는 SIHACNC">
+  <div class="num"><strong>2014</strong><span>설립 · 2014년부터 브랜드와 일합니다</span></div>
+  <div class="num"><strong>250<em>+</em></strong><span>누적 프로젝트 (2016~2023)</span></div>
+  <div class="num"><strong>65<em>+</em></strong><span>함께한 파트너 고객사</span></div>
+  <div class="num tbd"><strong>15<em>+</em></strong><span>크리에이터 <span class="tbd-tag">확인 필요</span></span></div>
+</section>
+
+<section id="service">
+  <div class="sec-head">
+    <div><div class="idx">01 — SERVICE</div><h2>On / Off</h2></div>
+    <p>온라인에서 관심을 만들고, 오프라인에서 경험으로 바꿉니다. 기획부터 현장까지 한 팀이 끝까지 맡습니다.</p>
+  </div>
+  <div class="onoff">
+    <div class="side on">
+      <h3>ON</h3>
+      <p class="kicker">찾게 하고, 머물게 하고, 문의하게 합니다.</p>
+      <ul>
+        <li>퍼포먼스 광고 <small>검색 · 디스플레이 · SNS</small></li>
+        <li>SNS 채널 운영 <small>인스타그램 · 유튜브 · 블로그</small></li>
+        <li>인플루언서 제휴 <small>섭외 · 콘텐츠 · 관리</small></li>
+        <li>B2B 리드 확보 <small>SEM · 뉴스레터 · 웨비나</small></li>
+        <li>웹사이트 구축 <small>기획 · 디자인 · 개발</small></li>
+      </ul>
+    </div>
+    <div class="side off">
+      <h3>OFF</h3>
+      <p class="kicker">직접 만나는 순간을 브랜드의 기억으로 남깁니다.</p>
+      <ul>
+        <li>행사 · 세미나 · 팝업 <small>기획 · 연출 · 현장 운영</small></li>
+        <li>가족 · IP 캠페인 <small>캠프 · 체험 프로그램</small></li>
+        <li>매장 프로모션 <small>방문 유도 · 판촉</small></li>
+        <li>인쇄물 · 굿즈 <small>디자인 · 제작</small></li>
+        <li>옥외광고 · 전시 <small>매체 · 공간 연출</small></li>
+      </ul>
+    </div>
+  </div>
+  <div class="creative"><b>CREATIVE</b>
+    <span class="chip">브랜딩 전략</span><span class="chip">브랜드 필름</span><span class="chip">숏폼 영상</span><span class="chip">사진</span><span class="chip">디자인</span><span class="chip">카피라이팅</span><span class="chip">모션그래픽</span>
+  </div>
+</section>
+
+<section id="work">
+  <div class="sec-head">
+    <div><div class="idx">02 — SELECTED WORK</div><h2>Work</h2></div>
+    <p>B2B부터 F&amp;B, 리테일, 패션·뷰티, 의료까지. 결과로 이야기합니다.</p>
+  </div>
+  <div class="filters" role="group" aria-label="사례 분류">
+    <button class="on" data-f="all">전체</button><button data-f="off">오프라인</button><button data-f="on">온라인</button>
+  </div>
+  <div class="grid">
+    <a class="card wide" data-k="off">
+      <img src="assets/img/garlic-camp-stage.jpg" alt="의성마늘햄 가족캠프 무대 앞 참가 가족 단체 사진">
+      <span class="no">01</span><span class="tag off">OFFLINE</span>
+      <div class="meta"><div class="client">롯데웰푸드</div><h4>의성마늘햄 가족캠프</h4><p>제10회(2019)부터 제13회(2024)까지 기획·운영한 대표 가족 캠핑 캠페인. 사전 모집부터 현장, 후기 확산까지 온·오프라인으로 이었습니다.</p></div>
+    </a>
+    <a class="card type tbd" data-k="off">
+      <span class="big">SUPER<br>TAMSA<br>DAE X</span>
+      <div class="meta"><div class="client">롯데월드 · 2026</div><h4 style="color:var(--black)">슈퍼탐사대X 히어로스쿨</h4><p>IP 세계관에 들어가는 몰입형 가족 프로그램. 어린이대공원 숲속의 무대. <span class="tbd-tag">현장 사진 필요</span></p></div>
+    </a>
+    <a class="card" data-k="off">
+      <img src="assets/img/sap.jpg" alt="SAP 행사장 전경">
+      <span class="no">03</span><span class="tag off">ON + OFF</span>
+      <div class="meta"><div class="client">SAP Korea</div><h4>온·오프라인 통합 캠페인</h4><p>광고 플랫폼과 현장 행사를 함께 운영해 브랜드 인지도를 높였습니다.</p></div>
+    </a>
+    <a class="card" data-k="on">
+      <img src="assets/img/theventi.jpg" alt="더벤티 창업 캠페인 영상 장면">
+      <span class="no">04</span><span class="tag">ONLINE</span>
+      <div class="meta"><div class="client">더벤티</div><h4>창업 문의 150% 증가</h4><p>예비 점주를 겨냥한 퍼포먼스 마케팅과 세일즈 콘텐츠.</p></div>
+    </a>
+    <a class="card" data-k="on">
+      <img src="assets/img/samsung-sds.jpg" alt="삼성SDS B2B 콘텐츠 영상 장면">
+      <span class="no">05</span><span class="tag">ONLINE</span>
+      <div class="meta"><div class="client">Samsung SDS</div><h4>브랜드 키워드 400% 증가</h4><p>레이블링 게임, 인스타툰, 유튜버 협업으로 MZ세대를 공략한 B2B 마케팅.</p></div>
+    </a>
+    <a class="card half" data-k="off">
+      <img src="assets/img/lotte-mart.jpg" alt="롯데마트 매장 외관과 행사 현장">
+      <span class="no">06</span><span class="tag off">ON + OFF</span>
+      <div class="meta"><div class="client">롯데마트</div><h4>리테일 IMC 캠페인</h4><p>소셜 채널, 영상, 매장 캠페인을 하나의 흐름으로 묶었습니다.</p></div>
+    </a>
+    <a class="card half" data-k="on">
+      <img src="assets/img/eland-retail.jpg" alt="이랜드리테일 브랜드필름 장면">
+      <span class="no">07</span><span class="tag">FILM</span>
+      <div class="meta"><div class="client">이랜드리테일</div><h4>유튜브 조회 40만 회</h4><p>올드한 인식을 바꾼 뮤지컬형 브랜드 필름. 출연 배우 발굴로 팬덤 이슈까지 만들었습니다.</p></div>
+    </a>
+    <a class="card" data-k="on">
+      <img src="assets/img/gcut.jpg" alt="신세계인터내셔날 g_cut 화보">
+      <span class="no">08</span><span class="tag">SOCIAL</span>
+      <div class="meta"><div class="client">신세계인터내셔날</div><h4>g_cut 인스타그램 운영</h4><p>2040 여성을 위한 감각적인 채널 운영과 콘텐츠.</p></div>
+    </a>
+    <a class="card" data-k="on">
+      <img src="assets/img/kims-eye.jpg" alt="김안과병원 전경">
+      <span class="no">09</span><span class="tag">ONLINE</span>
+      <div class="meta"><div class="client">김안과병원</div><h4>의료 유튜브 콘텐츠</h4><p>2030 타깃 유튜브로 경쟁 병원 대비 노출을 넓혔습니다.</p></div>
+    </a>
+    <a class="card" data-k="off">
+      <img src="assets/img/garlic-camp-bubble.jpg" alt="의성마늘햄 캠프 버블 공연">
+      <span class="no">10</span><span class="tag off">OFFLINE</span>
+      <div class="meta"><div class="client">롯데웰푸드</div><h4>현장을 무대로</h4><p>공연·체험·레크리에이션까지 현장 프로그램을 직접 연출합니다.</p></div>
+    </a>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <div><div class="idx">03 — CLIENTS</div><h2>65+ Partners</h2></div>
+    <p>2014년부터 함께 일한 브랜드 중 일부입니다.</p>
+  </div>
+  <div class="clients">
+    <span>Samsung SDS</span><i>/</i><span>SAP</span><i>/</i><span>Lotte</span><i>/</i><span>CJ ENM</span><i>/</i><span>E·Land</span><i>/</i><span>Shinsegae Int'l</span><i>/</i><span>MSD</span><i>/</i><span>Nescafé</span><i>/</i><span>Uniqlo</span><i>/</i><span>Nature Republic</span><i>/</i><span>Cytiva</span><i>/</i><span>UCB</span><i>/</i><span>Automation Anywhere</span><i>/</i><span>Treasure Data</span><i>/</i><span>SailPoint</span><i>/</i><span>The Venti</span><i>/</i><span class="ko">롯데월드</span><i>/</i><span class="ko">김안과병원</span><i>/</i><span class="ko">삼화페인트</span>
+  </div>
+</section>
+
+<section id="process">
+  <div class="sec-head">
+    <div><div class="idx">04 — HOW WE WORK</div><h2>All-in-one</h2></div>
+    <p>아이디어부터 실행까지 내부에서 완결합니다. 기획·디자인·영상·운영 팀이 한 프로젝트에 붙습니다.</p>
+  </div>
+  <div class="process">
+    <div class="step"><b>01</b><h5>파고든다</h5><p>시장·고객·경쟁을 분석하고, 현장은 직접 가서 봅니다.</p></div>
+    <div class="step"><b>02</b><h5>설계한다</h5><p>온라인과 오프라인 접점을 하나의 캠페인 흐름으로 그립니다.</p></div>
+    <div class="step"><b>03</b><h5>만든다</h5><p>영상·사진·디자인·카피를 내부 팀이 직접 제작합니다.</p></div>
+    <div class="step"><b>04</b><h5>끝까지 운영한다</h5><p>광고·채널·현장을 운영하고 숫자로 보고합니다.</p></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Let's talk.</h2>
+  <div class="contact-grid">
+    <div>
+      <a class="mail" href="mailto:sihacnc@sihacnc.com">sihacnc@sihacnc.com</a>
+      <div class="info">
+        <div><span>TEL</span><span>02-2138-3428</span></div>
+        <div><span>ADDRESS</span><span>서울시 강남구 봉은사로57길 13<br>프러스원빌딩 2층</span></div>
+      </div>
+      <a class="dl tbd" href="#">회사소개서 다운로드 ↓</a>
+    </div>
+    <form action="mailto:sihacnc@sihacnc.com" method="post" enctype="text/plain">
+      <div class="row"><input name="회사명" placeholder="회사명" required><input name="담당자" placeholder="담당자 이름" required></div>
+      <div class="row"><input name="연락처" type="email" placeholder="회신받을 이메일" required>
+        <select name="분야"><option>관심 분야</option><option>온라인 마케팅</option><option>오프라인 행사·팝업</option><option>온·오프라인 통합</option><option>영상·콘텐츠 제작</option></select></div>
+      <select name="예산"><option>예상 예산</option><option>1천만 원 미만</option><option>1천만~5천만 원</option><option>5천만~1억 원</option><option>1억 원 이상</option></select>
+      <textarea name="내용" placeholder="프로젝트 내용을 짧게 적어 주세요."></textarea>
+      <button type="submit">문의 보내기 →</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span>© 2026 ㈜시하기획 SIHACNC. All rights reserved.</span>
+  <span>서울시 강남구 봉은사로57길 13 · 02-2138-3428 · sihacnc@sihacnc.com</span>
+</footer>
+
+<script>
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('on',x===b));
+  const f=b.dataset.f;
+  document.querySelectorAll('.card').forEach(c=>c.classList.toggle('hidden',f!=='all'&&c.dataset.k!==f));
+}));
+</script>
+</body>
+</html>
