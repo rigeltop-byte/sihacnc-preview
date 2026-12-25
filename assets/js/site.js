@@ -36,6 +36,15 @@ gnb.addEventListener('click', e => { if (e.target.closest('a')) menu(false); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && gnb.classList.contains('open')) { menu(false); burger.focus(); } });
 matchMedia('(min-width:900px)').addEventListener('change', () => menu(false));
 
+/* 글꼴이 늦게 들어와 줄 수가 바뀌면 #으로 찾아온 자리가 밀린다. 그사이 직접 움직이지 않았다면 다시 맞춘다 */
+let moved = false;
+['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, () => { moved = true; }, { once: true, passive: true }));
+addEventListener('load', () => document.fonts.ready.then(() => {
+  const to = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (to && !moved) to.scrollIntoView();
+  requestAnimationFrame(() => document.documentElement.classList.add('ready'));
+}));
+
 /* ---------- 커서 ---------- */
 if (fine && !calm) {
   const cur = $('.cursor'), tx = $('b', cur); let x = mouse.x, y = mouse.y;
@@ -43,7 +52,7 @@ if (fine && !calm) {
     const lab = t.closest?.('[data-cursor]'), link = t.closest?.('a,button,select');
     cur.classList.toggle('label', !!lab); if (lab) tx.textContent = lab.dataset.cursor;
     cur.classList.toggle('link', !lab && !!link);
-    cur.classList.toggle('hide', !!t.closest?.('input,textarea,iframe,[data-cursor-hide] canvas'));
+    cur.classList.toggle('hide', !!t.closest?.('input,textarea,iframe'));
     const red = t.closest?.('.contact,.cta,.side.off,.btn-red,.gnb.open,[aria-pressed=true]');
     cur.classList.toggle('onred', !!red && !lab);
   };
@@ -64,7 +73,7 @@ if (fine && !calm) {
   });
   /* 프로젝트 사진이 마우스 반대쪽으로 살짝 밀린다 */
   $$('.card').forEach(c => {
-    const im = $('.card-img', c);
+    const im = $('.card-img', c); if (!im) return;
     c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); im.style.setProperty('--px', `${(.5 - (e.clientX - r.left) / r.width) * 24}px`); im.style.setProperty('--py', `${(.5 - (e.clientY - r.top) / r.height) * 24}px`); });
     c.addEventListener('pointerleave', () => { im.style.removeProperty('--px'); im.style.removeProperty('--py'); });
   });
@@ -150,48 +159,6 @@ if (slats) {
   if (calm) { paint(0); addEventListener('resize', () => paint(0)); } else whileVisible(slats, frame);
 }
 
-/* ---------- 역량 세 칸: 같은 네모가 다르게 움직인다 ---------- */
-const SHAPES = [
-  (x, y) => Math.hypot(x, y) - .72,                                                             // 점
-  (x, y) => Math.max(-x - .5, Math.abs(y) * 1.05 + x * .62 - .52),                               // 재생
-  (x, y) => { const b = Math.max(Math.abs(x) - .82, Math.abs(y + .12) - .5), t = Math.max(Math.abs(x + .3) - .2 + (y - .3) * .4, Math.abs(y - .55) - .28); return Math.min(b, t); }, // 말풍선
-  (x, y) => Math.max(Math.abs(y) - .62, Math.abs(x + y * .6) - .5),                              // 사선 판
-];
-$$('canvas[data-field]').forEach(cv => {
-  const mode = cv.dataset.field, m = { x: 0, y: 0, k: 0, vx: 0, vy: 0 }; let hover = false, size = null, waves = [], last = 0; const st = new Map();
-  cv.addEventListener('pointerenter', () => hover = true); cv.addEventListener('pointerleave', () => hover = false);
-  if (mode === 'activation') cv.addEventListener('pointerdown', e => { const r = cv.getBoundingClientRect(); waves.push({ x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now(), a: 1.5 }); });
-  const draw = t => {
-    const { c, w, h, r } = fit(cv); if (!w) return;
-    if (!size) { m.x = w * .6; m.y = h * .45; size = 1; }
-    const idle = { x: w * (.5 + .27 * Math.sin(t / 1900)), y: h * (.5 + .28 * Math.sin(t / 1300 + 1)) };
-    const tx = hover ? mouse.x - r.left : idle.x, ty = hover ? mouse.y - r.top : idle.y;
-    m.x = mix(m.x, tx, hover ? .16 : .05); m.y = mix(m.y, ty, hover ? .16 : .05);
-    c.clearRect(0, 0, w, h);
-    const g = w > 340 ? 26 : 22, nx = Math.ceil(w / g), ny = Math.ceil(h / g), ox = (w - (nx - 1) * g) / 2, oy = (h - (ny - 1) * g) / 2;
-    if (mode === 'activation') { if (t - last > (hover ? 900 : 1700)) { waves.push({ x: m.x, y: m.y, t, a: 1 }); last = t; } waves = waves.filter(v => t - v.t < 3200); }
-    const cyc = t / 2600, si = Math.floor(cyc) % SHAPES.length, sn = (si + 1) % SHAPES.length, sp = ease(clamp((cyc % 1 - .62) / .38)), sc = Math.min(w, h) * .5;
-    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
-      let x = ox + i * g, y = oy + j * g; const dx = m.x - x, dy = m.y - y, d = Math.hypot(dx, dy);
-      if (mode === 'strategy') {                       // 바늘이 빨간 점을 찾아 돈다
-        const id = j * 100 + i, near = clamp(1 - d / (w * .62)), lost = Math.sin(id * 12.9) * 3; let a = st.get(id) ?? lost;
-        const want = near > .02 ? Math.atan2(dy, dx) : lost + Math.sin(t / 1400 + id) * .4; let da = want - a; da = Math.atan2(Math.sin(da), Math.cos(da)); a += da * (.03 + near * .14); st.set(id, a);
-        c.save(); c.translate(x, y); c.rotate(a); c.fillStyle = d < 60 ? RED : '#0a0a0a'; c.globalAlpha = .28 + near * .72; const l = 7 + near * 10; c.fillRect(-l / 2, -1.6, l, 3.2); c.restore();
-      } else if (mode === 'creative') {                // 네모가 모여 모양이 된다
-        const u = (x - w / 2) / sc, v = (y - h / 2) / sc, sd = mix(SHAPES[si](u, v), SHAPES[sn](u, v), sp), on = clamp(.5 - sd * 6), push = clamp(1 - d / 74);
-        x -= dx / (d || 1) * push * 22; y -= dy / (d || 1) * push * 22;
-        const s = mix(4, g * .74, on) * (1 - push * .35); c.fillStyle = on > .5 && push > .12 ? RED : '#0a0a0a'; c.globalAlpha = mix(.32, 1, on); c.fillRect(x - s / 2, y - s / 2, s, s);
-      } else {                                         // 점 하나에서 물결이 번진다
-        let e = 0; for (const v of waves) { const q = (t - v.t) / 1000, R = q * w * .42; e = Math.max(e, v.a * (1 - q / 3.2) * Math.exp(-Math.pow((Math.hypot(x - v.x, y - v.y) - R) / 26, 2))); }
-        e = clamp(e); const s = mix(4, g * .8, e); c.fillStyle = e > .22 ? RED : '#0a0a0a'; c.globalAlpha = mix(.32, 1, e * 1.4 > 1 ? 1 : e * 1.4); c.fillRect(x - s / 2, y - s / 2, s, s);
-      }
-    }
-    c.globalAlpha = 1;
-    if (mode !== 'creative') { c.fillStyle = RED; const s = mode === 'strategy' ? 18 : 14; c.fillRect(m.x - s / 2, m.y - s / 2, s, s); }
-  };
-  if (calm) { requestAnimationFrame(() => { draw(6500); if (mode === 'activation') { waves = [{ x: m.x, y: m.y, t: 5600, a: 1 }]; draw(6500); } }); } else whileVisible(cv, draw);
-});
-
 /* ---------- 온·오프: 경계선이 마우스를 따라 기운다 ---------- */
 const oo = $('.onoff');
 if (oo && fine && !calm) {
@@ -213,35 +180,6 @@ if (!calm) $$('[data-count]').forEach(el => {
   new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { $$('.digit i', el).forEach((d, i) => { d.style.transitionDelay = i * 90 + 'ms'; d.style.transform = `translateY(-${s[i]}em)`; document.fonts.ready.then(() => { d.parentElement.style.width = d.children[s[i]].getBoundingClientRect().width / parseFloat(getComputedStyle(d).fontSize) + 'em'; }); }); o.disconnect(); } }, { threshold: .4 }).observe(el);
 });
 
-/* ---------- 일하는 방식: 점 → 윤곽 → 채워진 판 ---------- */
-const how = $('.how');
-if (how) {
-  const dot = $('#howdot'), line = $('#howline'), fill = $('#howfill'), li = $$('li', how), wide = matchMedia('(min-width:900px)');
-  const P = [[235, 70], [560, 70], [365, 530], [40, 530]], seg = P.map((a, i) => Math.hypot(P[(i + 1) % 4][0] - a[0], P[(i + 1) % 4][1] - a[1])), len = seg.reduce((a, b) => a + b);
-  line.setAttribute('points', P.map(p => p.join()).join(' ')); line.style.strokeDasharray = len;
-  const at = d => { d = clamp(d, 0, len - .01); for (let i = 0; i < 4; i++) { if (d <= seg[i]) { const a = P[i], b = P[(i + 1) % 4], t = d / seg[i]; return [mix(a[0], b[0], t), mix(a[1], b[1], t)]; } d -= seg[i]; } return P[0]; };
-  const set = t => {
-    const a = clamp(t * 3.2), b = clamp(t * 3 - .9), c = clamp((t * 3 - 1.95) / .8), e = 1 - Math.pow(1 - c, 3);
-    const o = b > 0 ? at(b * len) : [mix(300, P[0][0], ease(a)), mix(300, P[0][1], ease(a))], s = 26 + (b > 0 ? 0 : (1 - ease(a)) * 44);
-    dot.setAttribute('x', o[0] - s / 2); dot.setAttribute('y', o[1] - s / 2); dot.setAttribute('width', s); dot.setAttribute('height', s);
-    line.style.strokeDashoffset = len * (1 - b);
-    const y = 530 - 460 * e, k = (235 - 40) / 460, L = 40 + (530 - y) * k, R = 365 + (530 - y) * k;
-    fill.setAttribute('points', `${L},${y} ${R},${y} 365,530 40,530`);
-    li.forEach((n, i) => n.classList.toggle('on', i === Math.min(2, Math.floor(t * 3))));
-  };
-  if (calm) set(1); else {
-    let v = 0; whileVisible(how, () => { const r = how.getBoundingClientRect(); const want = wide.matches ? clamp(-(r.top - 72) / (r.height - innerHeight)) : clamp((innerHeight * .75 - $('.how-art').getBoundingClientRect().top) / (innerHeight * .7)); v = mix(v, want, .12); set(Math.min(v * 1.06, 1)); });
-  }
-}
-
-/* ---------- 사진 열림 ---------- */
-if (!calm) {
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-  $$('.gal img').forEach(e => { e.classList.add('wipe'); io.observe(e.parentElement); });
-  const mo = new MutationObserver(ms => ms.forEach(m => m.target.classList.contains('in') && $('img', m.target)?.classList.add('in')));
-  $$('.gal figure').forEach(f => mo.observe(f, { attributes: true, attributeFilter: ['class'] }));
-}
-
 /* ---------- 전체 프로젝트 분류 ---------- */
 const fl = $('.filters');
 if (fl) {
@@ -259,8 +197,13 @@ if (fl) {
 /* ---------- 문의: 메일 앱에 내용을 채워 연다 ---------- */
 const ask = $('.ask');
 if (ask) {
+  /* 서비스, 상세 쪽에서 넘어오면 고른 일과 프로젝트 이름을 미리 채운다. 주소의 값은 글자로만 쓴다 */
+  const q = new URLSearchParams(location.search), need = q.get('need'), about = (q.get('about') || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+  const opt = need && [...ask.elements['필요한 일'].options].find(o => o.value === need); if (opt) opt.selected = true;
+  if (about && !ask.elements['내용'].value) ask.elements['내용'].value = `${about} 같은 프로젝트를 문의합니다.\n`;
   const msg = $('.ask-msg', ask), names = { 회사명: '회사명을 적어 주세요.', 담당자: '담당자 이름을 적어 주세요.', 이메일: '회신받을 이메일 주소를 확인해 주세요.', 내용: '프로젝트 내용을 한 줄이라도 적어 주세요.' };
   ask.addEventListener('input', e => { e.target.removeAttribute('aria-invalid'); });
+  ask.noValidate = true;
   ask.addEventListener('submit', e => {
     e.preventDefault(); const bad = $$('input,textarea', ask).filter(i => { const no = !i.value.trim() || !i.checkValidity(); no ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'); return no; });
     if (bad.length) { msg.textContent = names[bad[0].name]; bad[0].focus(); return; }
