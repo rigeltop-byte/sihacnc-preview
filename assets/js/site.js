@@ -212,4 +212,13 @@ if (ask) {
     msg.textContent = `메일 앱이 열리지 않으면 ${ask.dataset.mail}로 보내 주세요.`;
   });
 }
+// 상세 쪽 영상: 표지를 누르면 그 자리에서 재생한다. 스크립트가 꺼져 있으면 유튜브로 간다
+$$('.yt').forEach(a => a.addEventListener('click', e => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  const f = document.createElement('iframe'), st = a.dataset.start ? `&start=${a.dataset.start}` : '';
+  f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&rel=0${st}`;
+  f.title = a.getAttribute('aria-label').replace(/ 재생$/, ''); f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+  const d = document.createElement('div'); d.className = 'yt on'; d.append(f); a.replaceWith(d); f.focus();
+}));
 })();

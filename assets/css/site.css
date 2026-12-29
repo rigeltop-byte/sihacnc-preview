@@ -373,6 +373,15 @@ p,li,dd{text-wrap:pretty}
 .gal figure{flex:var(--r) 1 0;min-width:0}
 .gal img{width:100%;height:auto;background:#eee}
 .gal figcaption{font-size:16px;line-height:1.5;color:#4f4f4f;margin-top:10px}
+.gal figure>a{display:block}
+.gal figcaption a{color:inherit;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px}
+.gal figcaption a:hover{color:#0a0a0a}
+.yt{position:relative;aspect-ratio:16/9;background:#0a0a0a;overflow:hidden}
+.yt img,.yt iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.yt-play{position:absolute;left:50%;top:50%;width:clamp(56px,6vw,84px);aspect-ratio:1.42;transform:translate(-50%,-50%) skewX(-12deg);background:var(--red);transition:transform .2s}
+.yt-play::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-40%,-50%) skewX(12deg);border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff}
+.yt:hover .yt-play,.yt:focus-visible .yt-play{transform:translate(-50%,-50%) skewX(-12deg) scale(1.1)}
+.yt.on .yt-play{display:none}
 .gal .one figure{display:grid;grid-template-columns:minmax(0,calc(var(--r)*640px)) minmax(8em,1fr);gap:20px;align-items:end}
 .after{padding-top:clamp(44px,4.6vw,76px)}
 .h-s{font-weight:800;font-size:clamp(22px,1.75vw,27px);letter-spacing:-.035em}
