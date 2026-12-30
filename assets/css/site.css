@@ -140,10 +140,13 @@ p,li,dd{text-wrap:pretty}
 .row-2:nth-child(1) .card:first-child,.row-2:nth-child(3) .card:last-child{flex-grow:1.35}
 .card-img{position:absolute;inset:-14px;transform:translate(var(--px,0),var(--py,0)) scale(1.02);transition:transform .5s var(--ease)}
 .card-img>*{width:100%;height:100%;object-fit:cover}
-.card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.9),rgba(0,0,0,.66) 24%,rgba(0,0,0,0) 58%)}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.6),rgba(0,0,0,.34) 26%,rgba(0,0,0,0) 56%)}
 .card-tx{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:0 calc(var(--s) + 18px) 28px 34px;display:grid;gap:4px}
 .row .card:first-child .card-tx{padding-left:var(--g)}
 .row .card:last-child .card-tx{padding-right:var(--g)}
+/* 사진 속 현수막·간판 글자가 카드 이름과 겹쳐 읽히지 않게, 글 묶음 바로 뒤를 어둡게 받친다(글이 두 줄이 되면 같이 높아진다) */
+.card-tx::before{--f:clamp(64px,8vw,110px);content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;top:calc(var(--f)*-1);background:linear-gradient(to top,rgba(0,0,0,.93),rgba(0,0,0,.9) calc(100% - var(--f) - 8px),rgba(0,0,0,.55) calc(100% - var(--f)*.62),rgba(0,0,0,0))}
+.card-num .card-tx::before{display:none}
 .card-tx strong{font-weight:800;font-size:clamp(20px,1.9vw,30px);line-height:1.28;letter-spacing:-.035em}
 .card-tx span{font-weight:600;font-size:clamp(15px,1.15vw,18px);line-height:1.5}
 .card-tx span::before{content:"";display:inline-block;width:9px;height:9px;background:var(--red);margin-right:9px;transition:width .4s var(--ease)}
@@ -157,10 +160,13 @@ p,li,dd{text-wrap:pretty}
 .plate b{font:400 clamp(64px,8.2vw,138px)/1 var(--en);color:var(--red);white-space:nowrap;transition:transform .45s var(--ease);transform-origin:0 100%}
 .plate small,.numpanel small,.stats small{font:800 .42em/1 var(--ko);letter-spacing:-.05em;margin-left:.06em}
 .plate>span{font-weight:700;font-size:clamp(16px,1.25vw,19px);line-height:1.45;margin-top:10px}
-.card-num .plate{padding:0 calc(var(--s)*.6 + 16px) 60px calc(var(--s)*.6 + 28px)}
+/* 숫자 카드: 숫자 묶음과 이름 묶음을 겹쳐 놓지 않고 위아래로 쌓는다(이름이 두 줄이 되어도 서로 밀어낸다) */
+.card-num{display:flex;flex-direction:column}
+.card-num .plate{position:relative;inset:auto;flex:1 1 0;min-height:0;container-type:size;padding:0 calc(var(--s)*.6 + 16px) 8px calc(var(--s)*.6 + 28px)}
+.card-num .card-tx{position:relative;flex:none}
 .row .card-num:first-child .plate,.flow .card-num.l .plate{padding-left:var(--g)}
-.card-num{container-type:size}
-.card-num .plate b{font-size:clamp(64px,min(29cqw,44cqh),240px)}
+.card-num .plate b{font-size:clamp(44px,min(30cqw,100cqh - 62px),240px)}
+.card-num .plate>span{white-space:nowrap}
 .card-num:hover .plate b{transform:scale(1.06)}
 .more{padding:clamp(36px,4vw,60px) calc(var(--g) + 9px) 0}
 @media (hover:hover) and (pointer:fine){
@@ -461,7 +467,7 @@ p,li,dd{text-wrap:pretty}
   .lg{padding:22px 16px}
   .row-mix .card{flex-grow:1}
   .row .card-num:nth-child(n),.flow .card-num:nth-child(n){height:clamp(220px,58vw,340px)}
-  .card-num .plate,.row .card-num:first-child .plate,.flow .card-num.l .plate{padding:0 var(--g) 60px}
+  .card-num .plate,.row .card-num:first-child .plate,.flow .card-num.l .plate{padding:0 var(--g) 8px}
   .jump ul{grid-template-columns:repeat(2,auto)}
   .qna-head{position:static}
   .qna,.who,.way,.ph-row{grid-template-columns:1fr}
