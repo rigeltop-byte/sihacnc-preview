@@ -180,6 +180,12 @@ if (!calm) $$('[data-count]').forEach(el => {
   new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { $$('.digit i', el).forEach((d, i) => { d.style.transitionDelay = i * 90 + 'ms'; d.style.transform = `translateY(-${s[i]}em)`; document.fonts.ready.then(() => { d.parentElement.style.width = d.children[s[i]].getBoundingClientRect().width / parseFloat(getComputedStyle(d).fontSize) + 'em'; }); }); o.disconnect(); } }, { threshold: .4 }).observe(el);
 });
 
+/* ---------- 숫자 카드: 나란히 놓인 카드끼리 이름 묶음 높이를 맞춘다(숫자 크기와 높이가 같아진다) ---------- */
+const numRows = [...new Set($$('.card-num').map(c => c.parentElement))];
+const fitNums = () => numRows.forEach(p => {
+  const t = $$(':scope > .card-num > .card-tx', p); t.forEach(e => e.style.minHeight = '');
+  const h = Math.max(0, ...t.map(e => e.offsetHeight)); if (h) t.forEach(e => e.style.minHeight = h + 'px');
+});
 /* ---------- 전체 프로젝트 분류 ---------- */
 const fl = $('.filters');
 if (fl) {
@@ -188,10 +194,15 @@ if (fl) {
   const pick = f => {
     $$('button', fl).forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
     [...cards, ...minis].forEach(e => e.hidden = f !== 'all' && !e.dataset.cat.split(' ').includes(f));
-    lay(); const n = cards.filter(c => !c.hidden).length, m = minis.filter(c => !c.hidden).length; none.hidden = m > 0; cnt.textContent = `프로젝트 ${n + m}건을 보고 있습니다.`;
+    lay(); fitNums(); const n = cards.filter(c => !c.hidden).length, m = minis.filter(c => !c.hidden).length; none.hidden = m > 0; cnt.textContent = `프로젝트 ${n + m}건을 보고 있습니다.`;
   };
   fl.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const run = () => pick(b.dataset.f); document.startViewTransition && !calm ? document.startViewTransition(run) : run(); });
   lay();
+}
+/* 분류가 카드 자리(l, r, w)를 정한 뒤에 숫자 카드 높이를 맞춘다 */
+if (numRows.length) {
+  let r; fitNums(); addEventListener('resize', () => { cancelAnimationFrame(r); r = requestAnimationFrame(fitNums); });
+  document.fonts && document.fonts.ready.then(fitNums);
 }
 
 /* ---------- 문의: 메일 앱에 내용을 채워 연다 ---------- */

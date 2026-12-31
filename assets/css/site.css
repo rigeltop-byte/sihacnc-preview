@@ -161,11 +161,13 @@ p,li,dd{text-wrap:pretty}
 .plate small,.numpanel small,.stats small{font:800 .42em/1 var(--ko);letter-spacing:-.05em;margin-left:.06em}
 .plate>span{font-weight:700;font-size:clamp(16px,1.25vw,19px);line-height:1.45;margin-top:10px}
 /* 숫자 카드: 숫자 묶음과 이름 묶음을 겹쳐 놓지 않고 위아래로 쌓는다(이름이 두 줄이 되어도 서로 밀어낸다) */
-.card-num{display:flex;flex-direction:column}
-.card-num .plate{position:relative;inset:auto;flex:1 1 0;min-height:0;container-type:size;padding:0 calc(var(--s)*.6 + 16px) 8px calc(var(--s)*.6 + 28px)}
-.card-num .card-tx{position:relative;flex:none}
-.row .card-num:first-child .plate,.flow .card-num.l .plate{padding-left:var(--g)}
-.card-num .plate b{font-size:clamp(44px,min(30cqw,100cqh - 62px),240px)}
+.card-num{display:flex;flex-direction:column;--pl:calc(var(--s)*.6 + 28px);--pr:calc(var(--s)*.6 + 16px);--pw:calc(var(--s)*1.2 + 44px)}
+.row .card-num:first-child,.flow .card-num.l{--pl:var(--g)}
+/* 옆 여백(--pl, --pr)은 안쪽 글에 준다. 숫자 크기는 카드 폭에서 --pw를 뺀 값으로 정해, 왼쪽 여백이 다른 카드끼리도 같은 크기가 된다 */
+.card-num .plate{position:relative;inset:auto;flex:1 1 0;min-height:0;container-type:size;padding:0 0 8px}
+.card-num .plate>*{margin-left:var(--pl);margin-right:var(--pr)}
+.card-num .card-tx{position:relative;flex:none;align-content:end}
+.card-num .plate b{font-size:clamp(44px,min((100cqw - var(--pw))*.3,100cqh - 62px),240px)}
 .card-num .plate>span{white-space:nowrap}
 .card-num:hover .plate b{transform:scale(1.06)}
 .more{padding:clamp(36px,4vw,60px) calc(var(--g) + 9px) 0}
@@ -466,8 +468,7 @@ p,li,dd{text-wrap:pretty}
   .logos{grid-template-columns:repeat(3,1fr)}
   .lg{padding:22px 16px}
   .row-mix .card{flex-grow:1}
-  .row .card-num:nth-child(n),.flow .card-num:nth-child(n){height:clamp(220px,58vw,340px)}
-  .card-num .plate,.row .card-num:first-child .plate,.flow .card-num.l .plate{padding:0 var(--g) 8px}
+  .row .card-num:nth-child(n),.flow .card-num:nth-child(n){height:clamp(220px,58vw,340px);--pl:var(--g);--pr:var(--g);--pw:calc(var(--g)*2)}
   .jump ul{grid-template-columns:repeat(2,auto)}
   .qna-head{position:static}
   .qna,.who,.way,.ph-row{grid-template-columns:1fr}
@@ -480,7 +481,7 @@ p,li,dd{text-wrap:pretty}
 }
 @media (min-width:521px) and (max-width:899px){
   .row,.row-3,.flow{grid-template-columns:1fr 1fr}
-  .row .card:nth-child(n),.flow .card:nth-child(n){height:clamp(200px,32vw,300px)}
+  .row .card:nth-child(n),.flow .card:nth-child(n){height:clamp(230px,32vw,300px)}
   .row-3:not(.row-mix) .card:first-child,.row-mix.row-3 .card:not(.card-num){grid-column:1/-1}
   .row-mix.row-3 .card:not(.card-num){order:-1;height:clamp(250px,46vw,420px)}
 }
